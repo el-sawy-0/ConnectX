@@ -1,61 +1,76 @@
-# ConnectX – Intelligent Game Agent
+# ConnectX – Intelligent Connect Four Game Agent
 
-ConnectX is a Python implementation of two-player Connect Four on a 6 × 7 board. It provides Human vs AI and Human vs Human play through a Pygame interface. The AI uses depth-limited Minimax, alpha-beta pruning, a window-based heuristic, and center-first move ordering.
+ConnectX is a Python 3.13 desktop Connect Four game with Human vs AI and Human vs Human play. Its AI searches the game tree with Minimax and alpha-beta pruning, guided by a board heuristic and center-first move ordering.
 
-## Objectives and rules
+## Overview
 
-The project demonstrates adversarial search and compares search optimizations. Players alternate dropping pieces into columns; pieces occupy the lowest open cell. The first player to connect four horizontally, vertically, or diagonally wins. A full board without a winner is a draw.
+The game uses a 6-row by 7-column board. Players drop pieces into columns and win by connecting four horizontally, vertically, or diagonally. Pygame provides the menu and graphical game screen.
 
-## Features and AI
+## Features
 
-- Human vs AI and Human vs Human modes; restart and menu navigation.
-- Easy, Medium, and Hard use search depths 2, 4, and 5.
-- Minimax alternates maximizing RED and minimizing YELLOW and evaluates from RED's perspective.
-- Alpha-beta pruning skips branches that cannot change the current decision.
-- The heuristic rewards center control and windows containing two or three friendly pieces, while penalizing opponent threats.
-- Move ordering searches columns nearest the center first, often improving pruning without changing the minimax value.
+- Human vs AI and Human vs Human modes.
+- Easy, Medium, and Hard AI search depths of 2, 4, and 5 plies.
+- Restart and return-to-menu controls.
+- Minimax search, alpha-beta pruning, heuristic evaluation, and center-first move ordering.
+- Pytest unit tests for board operations, rules, engine behavior, and AI.
 
-## Architecture
+## Technologies
 
-`game/board.py` contains board operations, `game/rules.py` checks wins, and `game/engine.py` manages turns and terminal state. `ai/evaluation.py`, `ai/minimax.py`, and `ai/benchmark.py` implement evaluation, search, and measurement. `gui/` contains the menu, game screen, and drawing helpers; `main.py` starts the application.
+- Python 3.13 (the version used for the previously recorded successful test run)
+- Pygame for the graphical interface
+- pytest for development tests
 
-```text
-main.py -> gui -> game engine -> board and rules
-                    AI search -> evaluation
-```
+## AI
 
-## Installation and play
+Minimax alternates RED as maximizing and YELLOW as minimizing, and scores positions from RED's perspective. Alpha-beta pruning stops exploring branches when alpha is at least beta. The heuristic weights center control and four-cell windows: friendly fours score 100, threes with an empty cell score 5, pairs with two empty cells score 2, and opponent threes with an empty cell incur a penalty of 4. Move ordering searches columns closest to the center first.
 
-Use Python 3.13 or a compatible Python version. Install dependencies and launch from the project directory:
+In Human vs AI, the human plays RED and the AI plays YELLOW. The selected difficulty sets the AI search depth to 2, 4, or 5 plies respectively.
+
+## Installation and run (Windows PowerShell)
 
 ```powershell
+py -3.13 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install --upgrade pip
 python -m pip install -r requirements.txt
 python main.py
 ```
 
-Choose a mode and (for AI games) a difficulty, then click a column to play. Restart resets the current game; Menu returns to mode selection. In Human vs AI, RED is the human and YELLOW is the AI.
-
-## Tests
+Run tests with:
 
 ```powershell
 python -m pytest -v
 ```
 
-Tests cover board operations, win rules, engine state, and AI decisions. They do not require GUI interaction.
+The application itself requires Pygame; pytest is listed for running the development test suite.
 
-## Benchmark methodology and results
+## Project structure
 
-The benchmark evaluates the same position at the same depth for plain Minimax, alpha-beta, and alpha-beta with center-first ordering. Times below are means of three runs at depth 4 on this machine; they are observations, not hardware-independent guarantees. Results vary by hardware, Python runtime, and board position. Node and prune counts are deterministic for these searches.
+```text
+ConnectX/
+├── ai/                 # Evaluation, Minimax, and benchmark search
+├── game/               # Board operations, rules, and game engine
+├── gui/                # Pygame menu, game screen, and drawing helpers
+├── tests/              # Board, rule, engine, and AI tests
+├── docs/               # Architecture, algorithms, rules, benchmark, testing
+├── main.py             # Application entry point and screen navigation
+└── requirements.txt    # Pygame and pytest dependencies
+```
 
-| Position | Algorithm | Mean seconds | Mean nodes | Mean pruned | Score |
-|---|---|---:|---:|---:|---:|
-| Empty board | Minimax | 0.120597 | 2801 | 0 | 6 |
-| Empty board | Alpha-beta | 0.011856 | 419 | 450 | 6 |
-| Empty board | Alpha-beta + ordering | 0.004699 | 178 | 355 | 6 |
-| Opening (6 moves) | Minimax | 0.102294 | 2759 | 0 | 21 |
-| Opening (6 moves) | Alpha-beta | 0.025515 | 796 | 598 | 21 |
-| Opening (6 moves) | Alpha-beta + ordering | 0.005429 | 144 | 347 | 21 |
+See [Architecture](docs/ARCHITECTURE.md), [AI algorithms](docs/AI_ALGORITHMS.md), [Game rules](docs/GAME_RULES.md), and [Testing](docs/TESTING.md) for details.
 
-## Limitations and future work
+## Benchmark summary
 
-Search depth is fixed per difficulty and the heuristic is intentionally simple; the interface performs AI search synchronously. Future work could add configurable benchmark positions, stronger tactical evaluation, and asynchronous search. No benchmark results should be assumed for other systems.
+The documented results are previously recorded measurements at depth 4 with three repeats on an empty board and a six-move opening. They are not universal timing guarantees; hardware and execution conditions affect elapsed time. Full methodology, results, and the meaning of the pruning counter are in [Benchmark](docs/BENCHMARK.md).
+
+## Screenshots
+
+Screenshots are not currently included. Add genuine captures of the menu and gameplay here when available; no placeholder image is presented as a real screenshot.
+
+## Future improvements
+
+Potential improvements include deeper search or stronger tactical evaluation and moving synchronous AI search off the GUI event loop. These are not current features.
+
+## License
+
+No license has been selected or included. All rights remain with the project author unless a license is added.
