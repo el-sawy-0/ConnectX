@@ -1,6 +1,6 @@
 # ConnectX – Intelligent Connect Four Game Agent
 
-ConnectX is a Python 3.13 desktop Connect Four game with Human vs AI and Human vs Human play. Its AI searches the game tree with Minimax and alpha-beta pruning, guided by a board heuristic and center-first move ordering.
+ConnectX is a Python desktop Connect Four game with Human vs AI and Human vs Human play. Its AI searches the game tree with Minimax and alpha-beta pruning, guided by a board heuristic and center-first move ordering.
 
 ## Overview
 
@@ -77,9 +77,9 @@ The documented results are previously recorded measurements at depth 4 with thre
 
 *The game screen displays the board and current player's turn, with controls to return to the menu or restart.*
 
-![Connect Four gameplay screen showing RED and YELLOW pieces on the board.](docs/images/ai-gameplay.png)
+![Human vs AI gameplay screen showing RED and YELLOW pieces on the board.](docs/images/ai-gameplay.png)
 
-*A Human vs AI game in progress, with pieces placed by both players.*
+*A Human vs AI game in progress, showing the moves made by both players.*
 
 ## Future improvements
 
