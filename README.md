@@ -65,7 +65,21 @@ The documented results are previously recorded measurements at depth 4 with thre
 
 ## Screenshots
 
-Screenshots are not currently included. Add genuine captures of the menu and gameplay here when available; no placeholder image is presented as a real screenshot.
+### Main menu
+
+![ConnectX main menu showing Human vs AI and Human vs Human modes and the three difficulty options.](docs/images/main-menu.png)
+
+*The main menu lets players choose a game mode and AI difficulty.*
+
+### Gameplay
+
+![Connect Four gameplay screen showing an empty board, RED's turn, and Menu and Restart controls.](docs/images/gameplay.png)
+
+*The game screen displays the board and current player's turn, with controls to return to the menu or restart.*
+
+![Connect Four gameplay screen showing RED and YELLOW pieces on the board.](docs/images/ai-gameplay.png)
+
+*A Human vs AI game in progress, with pieces placed by both players.*
 
 ## Future improvements
 
